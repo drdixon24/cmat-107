@@ -673,6 +673,7 @@ mjx-container > mjx-assistive-mml{max-width:100%}
 .hb .codechip b{font:700 1rem var(--ui);letter-spacing:.1em;white-space:nowrap}
 .pilot .thead .hb .codechip{border-color:rgba(255,255,255,.6)}
 @media (max-width:640px){.hb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.6rem,100%),1fr))}.hb > *{padding:6px 10px}}   /* two by two on a phone; one column when the text is made big */
+.hb .sm{display:none}
 .pzdash.one{grid-template-columns:minmax(0,1fr)}
 .pzdash.one .pzstat{display:flex;align-items:baseline;gap:10px}
 .pzstat span,.pzbar,.pzgoal,.pzstats span{font-size:1rem}
@@ -770,6 +771,101 @@ mjx-container > mjx-assistive-mml{max-width:100%}
   .steps .rv-tbl tr{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
   .steps .rv-tbl td{border:0;padding:6px 12px;text-align:left}
   .steps .rv-tbl td:first-child{background:var(--line2);overflow-x:auto}
+}
+
+/* ---------- phase 2: "Move the graph" (addon/labs.js). The graph is drawn at its real size, so its words are 1rem. */
+.lab{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.lab p{margin:0}
+.lablead{color:var(--ink2)}
+.labin{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.labtop{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);background:var(--card);padding:6px 0 8px;z-index:3}
+.labfig{line-height:0;min-width:0}
+.labsvg{display:block;width:100%;height:auto;max-width:100%}
+.labsvg text{font:600 1rem var(--ui);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.labsvg text.ln{font-style:italic;font-weight:700}
+.labsvg text.lw{fill:var(--ink2)}
+.labsvg .lbg{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.labsvg .lg{stroke:var(--line2);stroke-width:1}
+.labsvg .la{stroke:var(--ink2);stroke-width:1.5}
+.labsvg .lc{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.labsvg .lc.parent{stroke:var(--ink3);stroke-width:2.5;stroke-dasharray:3 7}
+.labsvg .lc.main{stroke:var(--labc);stroke-width:3.5}
+.labsvg .lc.two{stroke:var(--lab2);stroke-width:3.5;stroke-dasharray:14 7}
+.labsvg .lc.guide{stroke:var(--ink2);stroke-width:2;stroke-dasharray:5 5}
+.labsvg .lc.guide.thick{stroke:var(--lab3);stroke-width:3.5;stroke-dasharray:4 6}
+.labsvg .lc.asym{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:9 5}
+.labsvg .ld{fill:var(--labc);stroke:var(--card);stroke-width:2}
+.lab{--labc:#A6192E;--lab2:#0B6B74;--lab3:#7A4A00}
+:root[data-theme="dark"] .lab{--labc:#FF8FA0;--lab2:#59C9CA;--lab3:#F2C04A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lab{--labc:#FF8FA0;--lab2:#59C9CA;--lab3:#F2C04A}}
+.labeq{display:grid;gap:2px;font:800 clamp(1.25rem,1.05rem + 1vw,1.6rem)/1.3 var(--ui);color:var(--labc);overflow-wrap:anywhere}
+.labeq .leq.two{color:var(--lab2)}
+.lab sup,.lab sub{font-size:max(1rem,.75em);line-height:0}
+.labkey{color:var(--ink2)}
+.labpick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.labpick .lpl{font-weight:700;flex-basis:100%}
+.labsl{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.lsl{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 10px;background:var(--card)}
+.ltop{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.ltop label{font-weight:700;min-width:0}
+.lval{font:800 1.25rem/1.2 var(--ui);color:var(--labc);white-space:nowrap}
+.lrow{display:flex;gap:8px;align-items:center}
+.lstep{flex:none;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--pg);color:var(--ink);font:800 1.5rem/1 var(--ui);cursor:pointer}
+.lstep:hover{border-color:var(--labc)}
+.lstep[disabled]{opacity:.4;cursor:default}
+.lab input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:48px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.lab input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:var(--line)}
+.lab input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:var(--labc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--labc)}
+.lab input[type=range]::-moz-range-track{height:10px;border-radius:999px;background:var(--line)}
+.lab input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--labc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--labc)}
+.lab input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:12px}
+.lstep:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lab .lh{font:800 1.125rem/1.3 var(--ui)}
+.labsay,.labgoals{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);border-left:4px solid var(--labc);padding:2px 0 2px 14px}
+.lsay .lf{display:block}
+.labgoals ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.labgoals li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:10px;align-items:start}
+.labgoals .ldone{color:var(--good);grid-column:2}
+.labgoals .ldone:empty{display:none}
+.ltick{display:grid;place-items:center;width:1.9rem;height:1.9rem;border:2px solid var(--ink3);border-radius:8px;font-weight:800;line-height:1}
+li.done .ltick{background:var(--good);border-color:var(--good);color:#fff}
+li.done .ltick::before{content:"\2713"}
+.labnote{background:var(--soft);border-radius:12px;padding:10px 14px}
+@media (max-width:899px) and (min-height:520px){.labtop{position:sticky;top:var(--labtop,0px)}}
+@media (min-width:900px){
+  .labin{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  .labtop{grid-row:1 / span 6;position:sticky;top:12px}
+  .labin > :not(.labtop){grid-column:2}
+}
+
+/* ---------- phase 2: pictures that can be read on a phone */
+.bigp{display:block;margin:8px 0 0;text-align:center}
+.bigp[hidden]{display:none}
+@media print{.bigp,.zoom{display:none}}
+.zoom{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;background:var(--pg);color:var(--ink)}
+.zbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.zbar .btn[disabled]{opacity:.45;cursor:default}
+.zhint{margin:0;padding:6px 12px;color:var(--ink2)}
+.zbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px 16px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.zscroll,.zoom .anim .svgbox{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:block;background:var(--figbg,#fff);border:1px solid var(--line);border-radius:12px;padding:8px}
+.zoom .anim .svgbox{background:var(--card)}
+.zscroll > img,.zscroll > svg,.zoom .anim .svgbox > svg{display:block;width:var(--zw);max-width:none;height:auto;margin:0 auto}
+.zscroll:focus-visible,.zoom .svgbox:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+
+/* ---------- phase 2: on a phone, the header of a section screen is short (about 150 px, was about 230).
+   The two buttons share one row with short words (a screen reader still hears the full names).
+   The two counts sit under them as plain words. The same four items, the same order for the keyboard. */
+@media (max-width:640px){
+  .pilot .thead.slim{padding:8px 12px 9px}
+  .thead.slim .sprog{margin-top:6px;height:8px}
+  .thead.slim .hb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 8px;margin-top:7px}
+  .thead.slim .hb .lg{display:none}
+  .thead.slim .hb .sm{display:inline}
+  .thead.slim .hb > *{padding:4px 8px}
+  .thead.slim .hb > button{grid-row:1;justify-content:center;text-align:center}
+  .thead.slim .hb > button::after{content:none}
+  .thead.slim .hb > .hbx{grid-row:2;min-height:0;padding:0 2px;background:none;border:0;font-weight:400;line-height:1.3}
+  .thead.slim .hb > .hbx b{font-weight:800}
 }
 </style>
 
@@ -1857,7 +1953,7 @@ function pageSections(t) {
   const cn = p("connects");
   if (cn) { const lh = TS.parts(cn.cards.flatMap(c => c.blocks), o, "");
     s.push(cp ? {key: "leads", nav: "Where this leads", h: "", html: drop("Where this leads", lh, false, "big", "", "leads")} : {key: "leads", nav: "Where this leads", h: "Where this leads", html: lh}); }
-  return s;
+  return TS.withLab(t, s);
 }
 function neighbors(id) {
   const list = courseGroups(id.slice(4, 7)).flatMap(g => g.topics), i = list.findIndex(x => x.id === id);
@@ -2177,7 +2273,7 @@ async function glossify(root, course) {
   const alts = [...map.keys()].sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const re = new RegExp("\\b(" + alts.join("|") + ")\\b", "gi");
   const used = new Set(root.querySelectorAll ? [...root.querySelectorAll(".gw")].map(b => +b.dataset.v) : []);
-  const bad = "button, a, summary, h1, h2, h3, label, select, option, input, textarea, mjx-container, code, kbd, svg, .gw, .wordsbox, .tbox, .st .m, .caption, .sheet";
+  const bad = "button, a, summary, h1, h2, h3, label, select, option, input, textarea, mjx-container, code, kbd, svg, .gw, .wordsbox, .tbox, .st .m, .caption, .sheet, .lsay, .labeq, .labkey";
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeValue.trim().length > 2 && !/[$\\]/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(bad) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const n of nodes) {
@@ -2934,6 +3030,377 @@ document.addEventListener("click", e => {
   box.innerHTML = `<div class="vframe"><iframe title="Video: ${esc(a.dataset.title || "")}" src="https://www.youtube.com/embed/${encodeURIComponent(a.dataset.yt)}?rel=0&autoplay=1${st ? "&start=" + st : ""}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${a.dataset.title ? `<p class="vcap">${esc(a.dataset.title)}</p>` : ""}`;
   a.replaceWith(box);
 }, true);
+const LAB_CFG = {"cmat107-g08":{"after":"learn2","family":"circle","sliders":[{"id":"h","label":"h: the center moves left or right","min":-4,"max":4,"step":1,"start":0},{"id":"k","label":"k: the center moves up or down","min":-4,"max":4,"step":1,"start":0},{"id":"r","label":"r: the radius","min":1,"max":4,"step":1,"start":3}],"goals":[{"say":"Put the center at (2, &minus;3).","need":{"cx":2,"cy":-3}},{"say":"Make the radius 4.","need":{"r":4}},{"say":"Make the right side of the equation 1.","need":{"r2":1}}],"notice":"The signs look flipped. (x &minus; 2) means the center is at x = 2."},"cmat107-g10":{"after":"learn1","family":"line","sliders":[{"id":"m","label":"m: the slope","min":-4,"max":4,"step":0.5,"start":1},{"id":"b","label":"b: where the line crosses the y-axis","min":-6,"max":6,"step":1,"start":0}],"goals":[{"say":"Make the slope &minus;2.","need":{"slope":-2}},{"say":"Make the line cross the y-axis at 4.","need":{"yint":4}},{"say":"Make a flat line.","need":{"slope":0}}],"notice":"m tilts the line. b slides the line up or down."},"cmat107-g12":{"after":"learn5","family":"shift","pick":{"id":"fn","label":"Parent graph:","options":[["sq","x<sup>2</sup>"],["abs","|x|"],["sqrt","&radic;x"]]},"sliders":[{"id":"a","label":"a: stretch, shrink or flip","values":[-3,-2,-1,-0.5,0.5,1,2,3],"start":1},{"id":"h","label":"h: move left or right","min":-5,"max":5,"step":1,"start":0},{"id":"k","label":"k: move up or down","min":-5,"max":5,"step":1,"start":0}],"goals":[{"say":"Move the graph right 3.","need":{"dx":3}},{"say":"Move the graph down 2.","need":{"dy":-2}},{"say":"Flip the graph over the x-axis.","need":{"flip":true}}],"notice":"The number next to x moves the graph sideways. A minus there moves it right. The number at the end moves it up or down."},"cmat107-g15":{"after":"learn3","family":"secant","sliders":[{"id":"x","label":"x: where the first point is","min":-3,"max":3,"step":0.5,"start":1},{"id":"h","label":"h: how far to the second point","values":[0.1,0.25,0.5,1,1.5,2],"start":1}],"goals":[{"say":"Make the secant slope 0.","need":{"slope":0}},{"say":"Make the secant slope &minus;4.","need":{"slope":-4}},{"say":"Make h = 0.1. The two points almost touch.","need":{"h":0.1}}],"notice":"When h gets small, the secant slope gets close to 2x."},"cmat107-g16":{"after":"learn1","family":"quad","sliders":[{"id":"a","label":"a: wide or narrow, up or down","values":[-3,-2,-1,-0.5,0.5,1,2,3],"start":1},{"id":"h","label":"h: the vertex moves left or right","min":-5,"max":5,"step":1,"start":0},{"id":"k","label":"k: the vertex moves up or down","min":-6,"max":6,"step":1,"start":0}],"goals":[{"say":"Put the vertex at (2, &minus;3).","need":{"vx":2,"vy":-3}},{"say":"Make the parabola open down.","need":{"opens":"down"}},{"say":"Make a parabola that never touches the x-axis.","need":{"nroots":0}}],"notice":"The vertex is (h, k). The sign of a tells if the parabola opens up or down."},"cmat107-g17":{"after":"learn2","family":"poly","opts":{"factors":[{"z":"r","m":1},{"z":"s","m":"m"}]},"sliders":[{"id":"a","label":"a: the leading number","values":[-2,-1,-0.5,0.5,1,2],"start":1},{"id":"r","label":"r: one zero","min":-4,"max":4,"step":1,"start":-2},{"id":"s","label":"s: another zero","min":-4,"max":4,"step":1,"start":1},{"id":"m","label":"m: how many times the zero at s repeats","values":[1,2,3],"start":2}],"goals":[{"say":"Make the right end go down.","need":{"right":"down"}},{"say":"Make both ends go up.","need":{"left":"up","right":"up"}},{"say":"Make the graph cross the x-axis at every zero.","need":{"touches":0}}],"notice":"The sign of the leading number and the degree set the two ends. A zero that repeats 2 times makes the graph touch and turn back."},"cmat107-g19":{"after":"learn2","family":"rational","sliders":[{"id":"a","label":"a: stretch, or flip when negative","values":[-4,-3,-2,-1,1,2,3,4],"start":1},{"id":"h","label":"h: the up-and-down asymptote","min":-5,"max":5,"step":1,"start":0},{"id":"k","label":"k: the flat asymptote","min":-5,"max":5,"step":1,"start":0}],"goals":[{"say":"Put the vertical asymptote at x = 3.","need":{"va":3}},{"say":"Put the horizontal asymptote at y = &minus;2.","need":{"ha":-2}},{"say":"Make a negative. The graph flips.","need":{"neg":true}}],"notice":"The graph gets close to each asymptote. h moves the up-and-down one. k moves the flat one."},"cmat107-g21":{"after":"learn5","family":"inverse","sliders":[{"id":"m","label":"m: the slope of f","values":[-3,-2,-1,-0.5,0.5,1,2,3],"start":2},{"id":"b","label":"b: where f crosses the y-axis","min":-5,"max":5,"step":1,"start":1}],"goals":[{"say":"Make f(x) = 2x &minus; 4.","need":{"fm":2,"fb":-4}},{"say":"Make the inverse cross the y-axis at 3.","need":{"ib":3}},{"say":"Make f and its inverse the same line.","need":{"same":true}}],"notice":"Each point (a, b) on f is the point (b, a) on the inverse."},"cmat107-g22":{"after":"learn2","family":"exp","sliders":[{"id":"a","label":"a: stretch, or flip when negative","values":[-3,-2,-1,1,2,3],"start":1},{"id":"b","label":"b: the base","values":[0.3333333333333333,0.5,2,3],"start":2,"show":"frac"},{"id":"h","label":"h: move left or right","min":-4,"max":4,"step":1,"start":0},{"id":"k","label":"k: the asymptote moves up or down","min":-5,"max":5,"step":1,"start":0}],"goals":[{"say":"Put the asymptote at y = &minus;3.","need":{"ha":-3}},{"say":"Make a graph that falls from left to right.","need":{"dir":"falls"}},{"say":"Make the graph cross the y-axis at (0, 4).","need":{"yint":4}}],"notice":"The curve gets close to its asymptote but does not touch it. k moves the asymptote."},"cmat107-g23":{"after":"learn6","family":"log","sliders":[{"id":"b","label":"b: the base","values":[0.5,2,3,10],"start":2,"show":"frac"},{"id":"h","label":"h: the asymptote moves left or right","min":-5,"max":5,"step":1,"start":0},{"id":"k","label":"k: move up or down","min":-5,"max":5,"step":1,"start":0}],"goals":[{"say":"Put the asymptote at x = &minus;3.","need":{"va":-3}},{"say":"Make the graph pass through (4, 2).","need":{"kx":4,"ky":2}},{"say":"Make a graph that falls from left to right.","need":{"dir":"falls"}}],"notice":"A log graph has an up-and-down asymptote. h moves it. The domain starts there."},"cmat107-g25":{"after":"learn0","family":"meet","opts":{"kind":"exp"},"sliders":[{"id":"b","label":"b: the base","values":[2,3,5,10],"start":3},{"id":"c","label":"c: the level line","values":[-1,0,1,2,3,4,5,6,7,8,9,10],"start":5}],"goals":[{"say":"Make the answer exactly 3.","need":{"sol":3}},{"say":"Make the answer 0.","need":{"sol":0}},{"say":"Find a level with no answer.","need":{"count":0}}],"notice":"The answer is the x where the curve meets the level line. Logs find it: x = ln c / ln b."},"cmat107-g26":{"after":"learn3","family":"angle","sliders":[{"id":"t","label":"&theta;: the angle","min":-360,"max":720,"step":15,"start":60,"unit":"deg"}],"goals":[{"say":"Make the angle 3&pi;/2 radians.","need":{"deg":270}},{"say":"Make a negative angle that ends in Quadrant 2.","need":{"neg":true,"quad":2}},{"say":"Make an angle bigger than 360&deg; that ends in the same place as 45&deg;.","need":{"big":true,"cot":45}}],"notice":"A positive angle turns counterclockwise. Angles that are 360&deg; apart end in the same place."},"cmat107-g27":{"after":"learn4","family":"ucircle","sliders":[{"id":"t","label":"t: how far you go around","values":[-2.0,-1.8333333333333333,-1.75,-1.6666666666666667,-1.5,-1.3333333333333333,-1.25,-1.1666666666666667,-1.0,-0.8333333333333334,-0.75,-0.6666666666666666,-0.5,-0.3333333333333333,-0.25,-0.16666666666666666,0.0,0.16666666666666666,0.25,0.3333333333333333,0.5,0.6666666666666666,0.75,0.8333333333333334,1.0,1.1666666666666667,1.25,1.3333333333333333,1.5,1.6666666666666667,1.75,1.8333333333333333,2.0],"start":0.16666666666666666,"unit":"pi"}],"goals":[{"say":"Find the point where sin = 1.","need":{"sin":1}},{"say":"Find a point where cos = &minus;1/2.","need":{"cos":-0.5}},{"say":"Find a place where tan is not defined.","need":{"tanU":true}}],"notice":"The x-coordinate of the point is the cosine. The y-coordinate is the sine."},"cmat107-g29":{"after":"learn2","family":"ucircle","opts":{"deg":true},"sliders":[{"id":"t","label":"&theta;: the angle","values":[-360,-330,-315,-300,-270,-240,-225,-210,-180,-150,-135,-120,-90,-60,-45,-30,0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360,390,405,420,450,480,495,510,540,570,585,600,630,660,675,690,720],"start":30,"unit":"deg"}],"goals":[{"say":"Find an angle in Quadrant 3 with reference angle 60&deg;.","need":{"quad":3,"ref":60}},{"say":"Find an angle where sin is negative and cos is positive.","need":{"sinS":-1,"cosS":1}},{"say":"Find an angle where tan = &minus;1.","need":{"tan":-1}}],"notice":"The reference angle gives the size of the answer. The quadrant gives the sign."},"cmat107-g30":{"after":"learn4","family":"trig","pick":{"id":"fn","label":"Wave:","options":[["sin","sine"],["cos","cosine"]]},"sliders":[{"id":"A","label":"A: how tall the wave is","values":[-3,-2.5,-2,-1.5,-1,-0.5,0.5,1,1.5,2,2.5,3],"start":1},{"id":"B","label":"B: how many waves fit in 2&pi;","values":[0.5,1,2,3,4],"start":1,"show":"frac"},{"id":"C","label":"C: slides the wave left or right","min":-1,"max":1,"step":0.25,"start":0,"unit":"pi"},{"id":"D","label":"D: moves the wave up or down","min":-2,"max":2,"step":1,"start":0}],"goals":[{"say":"Make the amplitude 2.","need":{"amp":2}},{"say":"Make the period &pi;.","need":{"period":"pi"}},{"say":"Shift the wave right &pi;/4.","need":{"shift":"pi/4"}}],"notice":"A changes the height. B changes how long one wave is. Neither one changes the other."},"cmat107-g31":{"after":"learn1","family":"model","sliders":[{"id":"s","label":"A<sub>0</sub>: the starting amount","values":[50,100,150,200],"start":100},{"id":"k","label":"k: the rate","min":-0.3,"max":0.3,"step":0.05,"start":0.1}],"goals":[{"say":"Make a model that decays.","need":{"kind":"decay"}},{"say":"Make the amount double before t = 4.","need":{"kind":"growth","T":[0,4]}},{"say":"Start at 200.","need":{"start":200}}],"notice":"A bigger k means faster growth. A negative k means decay."},"cmat107-g32":{"after":"learn4","family":"trig","pick":{"id":"fn","label":"Graph:","options":[["tan","tangent"],["cot","cotangent"],["sec","secant"],["csc","cosecant"]]},"sliders":[{"id":"A","label":"A: stretches the graph, or flips it","values":[-3,-2,-1,1,2,3],"start":1},{"id":"B","label":"B: squeezes the graph sideways","values":[0.5,1,2],"start":1,"show":"frac"},{"id":"C","label":"C: slides the graph left or right","min":-0.5,"max":0.5,"step":0.25,"start":0,"unit":"pi"},{"id":"D","label":"D: moves the graph up or down","min":-2,"max":2,"step":1,"start":0}],"goals":[{"say":"Make the period &pi;/2.","need":{"period":"pi/2"}},{"say":"Put an asymptote at x = &pi;/4.","need":{"asym":"pi/4"}},{"say":"Pick secant. Make the cups that open up sit on y = 2.","need":{"fn":"sec","low":2}}],"notice":"Tangent has no amplitude. Its period is &pi; divided by B."},"cmat107-g33":{"after":"learn2","family":"arc","pick":{"id":"fn","label":"Function:","options":[["asin","sin<sup>&minus;1</sup>"],["acos","cos<sup>&minus;1</sup>"],["atan","tan<sup>&minus;1</sup>"]]},"sliders":[{"id":"i","label":"x: the number you put in","raw":true,"byKey":"fn","by":{"asin":[0,1,2,3,4,5,6,7,8],"acos":[0,1,2,3,4,5,6,7,8],"atan":[0,1,2,3,4,5,6]},"start":5,"show":"exact"}],"goals":[{"say":"Find sin<sup>&minus;1</sup>(1).","need":{"fn":"asin","x":1}},{"say":"Pick cos<sup>&minus;1</sup>. Make the answer &pi;.","need":{"fn":"acos","out":"pi"}},{"say":"Pick tan<sup>&minus;1</sup>. Make the answer &minus;&pi;/4.","need":{"fn":"atan","out":"-pi/4"}}],"notice":"An inverse trig function gives back an angle. It only gives angles from one piece of the circle."},"cmat107-g36":{"after":"learn1","family":"meet","opts":{"kind":"trig"},"pick":{"id":"fn","label":"Curve:","options":[["sin","sin(x)"],["cos","cos(x)"]]},"sliders":[{"id":"c","label":"c: the level line","raw":true,"values":[0,1,2,3,4,5,6,7,8,9,10],"start":6,"show":"exact"}],"goals":[{"say":"Find a level the curve meets only one time.","need":{"count":1}},{"say":"Find a level with no answer.","need":{"count":0}},{"say":"Pick sin(x). Make the answers &pi;/3 and 2&pi;/3.","need":{"fn":"sin","sol0":"pi/3","sol1":"2pi/3"}}],"notice":"A level between &minus;1 and 1 gives two answers in one turn. The levels 1 and &minus;1 give only one.","lead":"Move the level line. Watch where it meets the curve. One turn goes from 0 up to 2&pi;. 2&pi; itself starts the next turn."},"cmat107-g37":{"after":"learn5","family":"poly","opts":{"factors":[{"z":"p","m":1},{"z":"q","m":1},{"z":"r","m":1}]},"sliders":[{"id":"a","label":"a: the leading number","values":[-2,-1,-0.5,0.5,1,2],"start":1},{"id":"p","label":"p: the first zero","min":-4,"max":4,"step":1,"start":-2},{"id":"q","label":"q: the second zero","min":-4,"max":4,"step":1,"start":1},{"id":"r","label":"r: the third zero","min":-4,"max":4,"step":1,"start":3}],"goals":[{"say":"Make the zeros &minus;3, 0 and 2.","need":{"zkey":"-3,0,2"}},{"say":"Make the graph cross the y-axis at (0, 12).","need":{"yint":12}},{"say":"Make two zeros the same. The graph touches the x-axis there.","need":{"touches":1}}],"notice":"Each zero c gives the factor (x &minus; c). The leading number stretches the graph. It does not move the zeros."}};
+/* ===================================================================== phase 2: slider labs ("Move the graph") (site2/addon/labs.js)
+   One engine and a set of graph families. Each topic's lab is a small config (addon/labs/cmatNNN.json) that names a
+   family, its sliders, its goals and its "What to notice" line. build_sites.py puts the configs of one class in LAB_CFG.
+   The graph is drawn at the size it is shown (1 unit = 1 CSS pixel), so every word in it follows the page's text size
+   and is never under 16 px. Nothing here uses a timer, and nothing sends data anywhere. */
+const LAB = (() => {
+  const PI = Math.PI, MN = "&minus;", PIS = "&pi;", RT = "&radic;", DG = "&deg;";
+  const near = (a, b, t) => Math.abs(a - b) <= (t || 1e-9) * Math.max(1, Math.abs(a), Math.abs(b));
+  /* ---------- numbers as words. Every number on the screen goes through these, so the test can read them back. */
+  function ratio(v, maxDen) { for (let d = 1; d <= (maxDen || 12); d++) { const n = Math.round(v * d); if (Math.abs(v - n / d) < 1e-9) return [n, d]; } return null; }
+  function num(v) { if (Math.abs(v) < 5e-7) v = 0; return String(+(+v).toFixed(2)).replace("-", MN); }
+  function frac(v) { const r = ratio(v); if (!r) return num(v); return r[1] === 1 ? num(r[0]) : (r[0] < 0 ? MN : "") + Math.abs(r[0]) + "/" + r[1]; }
+  function piS(q) {   // q times pi, exact: pi/4, 3pi/2
+    const r = ratio(q, 24); if (!r) return num(q * PI);
+    const a = Math.abs(r[0]); return r[0] === 0 ? "0" : (r[0] < 0 ? MN : "") + (a === 1 ? "" : a) + PIS + (r[1] === 1 ? "" : "/" + r[1]);
+  }
+  const plus = (v, f) => v === 0 ? "" : v > 0 ? " + " + (f || num)(v) : " " + MN + " " + (f || num)(-v);
+  const coef = a => a === 1 ? "" : a === -1 ? MN : num(a);
+  const xmh = (h, v) => h === 0 ? (v || "x") : "(" + (v || "x") + (h > 0 ? " " + MN + " " + num(h) : " + " + num(-h)) + ")";
+  const xin = h => h === 0 ? "x" : "x" + (h > 0 ? " " + MN + " " + num(h) : " + " + num(-h));
+  /* A number that two decimals cannot show exactly is shown as a fraction when it is one (4/3), and with the word "about" when it is not (about 1.73). */
+  const nice = v => Math.abs(v - +(+v).toFixed(2)) < 1e-9 ? num(v) : ratio(v) ? frac(v) : null;
+  const nn = v => nice(v) || num(v), ab = (...vs) => vs.some(v => nice(v) == null) ? "about " : "";
+  const pt = (x, y) => ab(x, y) + "(" + nn(x) + ", " + nn(y) + ")";
+  const n4 = v => String(+(+v).toFixed(4)).replace("-", MN);   // the secant lab squares numbers like 0.75
+  function exact(v) {   // sine and cosine at the special angles: 1/2, root 2 over 2, root 3 over 2
+    const s = v < -1e-9 ? MN : "", a = Math.abs(v);
+    for (const [x, w] of [[0, "0"], [0.5, "1/2"], [Math.SQRT1_2, RT + "2/2"], [Math.sqrt(3) / 2, RT + "3/2"], [1, "1"], [Math.sqrt(3) / 3, RT + "3/3"], [Math.sqrt(3), RT + "3"]]) if (Math.abs(a - x) < 1e-9) return (x === 0 ? "" : s) + w;
+    return num(v);
+  }
+  const quadOf = d => { d = ((d % 360) + 360) % 360; return d % 90 === 0 ? 0 : Math.floor(d / 90) + 1; };   // 0 means on an axis
+  const txt = h => { const e = document.createElement("span"); e.innerHTML = h; return e.textContent; };
+
+  /* ---------- the drawing board */
+  let uid = 0;
+  function Graph(W, H, v, rem) {
+    const pad = 6, r2 = n => +n.toFixed(2); let pl = pad, pt0 = pad, pw = W - 2 * pad, ph = H - 2 * pad;
+    if (v.square) { const s = Math.min(pw, ph); pl = (W - s) / 2; pt0 = (H - s) / 2; pw = ph = s; }
+    const x0 = v.x[0], x1 = v.x[1], y0 = v.y[0], y1 = v.y[1], span = y1 - y0;
+    const X = x => pl + (x - x0) / (x1 - x0) * pw, Y = y => pt0 + (y1 - y) / span * ph;
+    const back = [], mid = [], top = [], cid = "labclip" + (++uid);
+    const tw = s => txt(s).length * rem * 0.6;
+    function ticks() {
+      const xs = v.xs || 1, ys = v.ys || 1, ax = x0 < 0 && x1 > 0 ? X(0) : pl, ay = y0 < 0 && y1 > 0 ? Y(0) : pt0 + ph;
+      const kx = [], ky = [];
+      for (let k = Math.ceil(x0 / xs - 1e-9); k <= Math.floor(x1 / xs + 1e-9); k++) kx.push(k);
+      for (let k = Math.ceil(y0 / ys - 1e-9); k <= Math.floor(y1 / ys + 1e-9); k++) ky.push(k);
+      kx.forEach(k => back.push(`<line class="lg" x1="${r2(X(k * xs))}" y1="${r2(pt0)}" x2="${r2(X(k * xs))}" y2="${r2(pt0 + ph)}"/>`));
+      ky.forEach(k => back.push(`<line class="lg" x1="${r2(pl)}" y1="${r2(Y(k * ys))}" x2="${r2(pl + pw)}" y2="${r2(Y(k * ys))}"/>`));
+      back.push(`<line class="la" x1="${r2(pl)}" y1="${r2(ay)}" x2="${r2(pl + pw)}" y2="${r2(ay)}"/><line class="la" x1="${r2(ax)}" y1="${r2(pt0)}" x2="${r2(ax)}" y2="${r2(pt0 + ph)}"/>`);
+      if (v.nonum) return;
+      const xl = k => v.xpi ? piS(k * v.xq) : num(k * xs), yl = k => v.yq ? piS(k * v.yq) : num(k * ys);
+      const wmax = Math.max(...kx.map(k => tw(xl(k))), rem), stepx = Math.max(1, Math.ceil((wmax + rem * 0.7) / (pw * xs / (x1 - x0)))), stepy = Math.max(1, Math.ceil(rem * 1.5 / (ph * ys / span)));
+      const below = ay + rem * 1.25 <= pt0 + ph, ly = below ? ay + rem * 1.05 : ay - rem * 0.45;
+      kx.forEach(k => { if (k === 0 || k % stepx) return; const s = xl(k), w = tw(s); let px = X(k * xs);
+        if (px - pl < 2 || pl + pw - px < 2) return;   // a tick on the edge itself gets no label
+        px = Math.max(pl + w / 2 + 3, Math.min(pl + pw - w / 2 - 3, px));   // a label near the edge slides in, so it is never cut off
+        top.push(`<text class="lt" data-a="x" x="${r2(px)}" y="${r2(ly)}" text-anchor="middle">${s}</text>`); });
+      ky.forEach(k => { if (k === 0 || k % stepy) return; const s = yl(k), py = Y(k * ys) + rem * 0.35, w = tw(s), left = ax - 7 - w >= pl;
+        if (py - rem < pt0 || py > pt0 + ph || Math.abs(py - ly) < rem * 0.9) return;
+        top.push(`<text class="lt" data-a="y" x="${r2(left ? ax - 7 : ax + 7)}" y="${r2(py)}" text-anchor="${left ? "end" : "start"}">${s}</text>`); });
+      if (v.names) top.push(`<text class="lt ln" x="${r2(pl + pw - 4)}" y="${r2(below ? ay - rem * 0.45 : ay + rem * 1.05)}" text-anchor="end">${v.names[0]}</text><text class="lt ln" x="${r2(ax + 8)}" y="${r2(pt0 + rem)}">${v.names[1]}</text>`);
+    }
+    ticks();
+    const G = {X, Y, x0, x1, y0, y1,
+      curve(f, cls, a, b, n, at) {   // y = f(x), broken where the function is not defined or jumps across the picture. at: x-values that must be drawn exactly (a corner)
+        a = a == null ? x0 : Math.max(a, x0); b = b == null ? x1 : Math.min(b, x1); n = n || 300;
+        const lo = y0 - 2 * span, hi = y1 + 2 * span, ok = y => typeof y === "number" && isFinite(y), dx = (b - a) / n;
+        let d = "", pen = false, px = null, py = null, off = 0;
+        const put = (x, y) => { const yc = Math.max(lo, Math.min(hi, y)), o = y > hi ? 1 : y < lo ? -1 : 0;
+          if (o && o === off && pen) { py = y; px = x; return; }   // already off the picture on this side
+          d += (pen ? "L" : "M") + r2(X(x)) + " " + r2(Y(yc)); pen = true; off = o; px = x; py = y; };
+        const edge = (xa, xb) => { let g = xa, bad = xb; for (let i = 0; i < 40; i++) { const m = (g + bad) / 2; if (ok(f(m))) g = m; else bad = m; } return g; };   // the last x where f is defined, coming from xa
+        const xs = []; for (let i = 0; i <= n; i++) xs.push(i === n ? b : a + dx * i);
+        (at || []).forEach(u => { if (u > a && u < b) { const k = xs.findIndex(x => x >= u); if (xs[k] !== u) xs.splice(k, 0, u); } });
+        for (let i = 0; i < xs.length; i++) {
+          const x = xs[i], y = f(x);
+          if (!ok(y)) { if (pen && px != null) { const e = edge(px, x); if (e !== px) put(e, f(e)); } pen = false; py = null; continue; }
+          if (!pen && i > 0 && py == null && !ok(f(xs[i - 1]))) { const e = edge(x, xs[i - 1]); if (e !== x) { pen = false; put(e, f(e)); } }
+          if (py != null && pen && ((py > y1 && y < y0) || (py < y0 && y > y1))) { pen = false; off = 0; }   // an asymptote sits between these two
+          put(x, y);
+        }
+        mid.push(`<path class="lc ${cls}" data-c="${cls}" d="${d}"/>`);
+      },
+      path(pts, cls, name) { mid.push(`<path class="lc ${cls}" data-c="${name || cls}" d="${pts.map((p, i) => (i ? "L" : "M") + r2(X(p[0])) + " " + r2(Y(p[1]))).join("")}"/>`); },
+      seg(xa, ya, xb, yb, cls, name) { mid.push(`<line class="lc ${cls}" data-c="${name || cls}" x1="${r2(X(xa))}" y1="${r2(Y(ya))}" x2="${r2(X(xb))}" y2="${r2(Y(yb))}"/>`); },
+      vline(x, cls, name) { if (x > x0 && x < x1) G.seg(x, y0, x, y1, cls || "asym", name || "asym-x"); },
+      hline(y, cls, name) { if (y > y0 && y < y1) G.seg(x0, y, x1, y, cls || "asym", name || "asym-y"); },
+      dot(x, y, name) { if (x >= x0 && x <= x1 && y >= y0 && y <= y1) top.push(`<circle class="ld" data-c="${name || "dot"}" cx="${r2(X(x))}" cy="${r2(Y(y))}" r="${r2(Math.max(5, rem * 0.36))}"/>`); },
+      word(x, y, s, anchor, dy) { top.push(`<text class="lt lw" x="${r2(Math.max(pl + 2, Math.min(pl + pw - 2, X(x))))}" y="${r2(Math.max(pt0 + rem, Math.min(pt0 + ph - 4, Y(y) + (dy || 0) * rem)))}" text-anchor="${anchor || "middle"}">${s}</text>`); },
+      svg(label) {
+        return `<svg class="labsvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}" data-win="${x0},${x1},${y0},${y1}" data-box="${r2(pl)},${r2(pt0)},${r2(pw)},${r2(ph)}">
+          <defs><clipPath id="${cid}"><rect x="${r2(pl)}" y="${r2(pt0)}" width="${r2(pw)}" height="${r2(ph)}"/></clipPath></defs>
+          <rect class="lbg" x="${r2(pl)}" y="${r2(pt0)}" width="${r2(pw)}" height="${r2(ph)}"/>${back.join("")}<g clip-path="url(#${cid})">${mid.join("")}</g>${top.join("")}</svg>`;
+      }};
+    return G;
+  }
+
+  /* ---------- the families. p holds the slider values (a slider with unit "pi" holds a multiple of pi). */
+  const FN = {sin: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x)};
+  const SHAPE = {sq: {f: x => x * x, name: "x<sup>2</sup>", eq: (a, h) => coef(a) + xmh(h) + "<sup>2</sup>"},
+    abs: {f: Math.abs, name: "|x|", eq: (a, h) => coef(a) + "|" + xin(h) + "|"},
+    sqrt: {f: x => x < 0 ? NaN : Math.sqrt(x), name: RT + "x", eq: (a, h) => coef(a) + RT + (h === 0 ? "x" : "(" + xin(h) + ")")}};
+  const std = {x: [-8, 8], y: [-8, 8], xs: 2, ys: 2};
+  const FAM = {
+    line: {
+      view: () => std, parent: () => x => x, pkey: "y = x",
+      f: p => x => p.m * x + p.b,
+      eq: p => [["main", "y = " + (p.m === 0 ? num(p.b) : coef(p.m) + "x" + plus(p.b))]],
+      facts: p => ({slope: p.m, yint: p.b, xint: p.m === 0 ? null : -p.b / p.m}),
+      marks(p, G, F) { G.dot(0, F.yint); if (F.xint != null) G.dot(F.xint, 0); },
+      say: (p, F) => [["slope", p.m === 0 ? "Slope 0. The line is flat." : "Slope " + num(p.m) + ". It goes " + (p.m > 0 ? "up " : "down ") + num(Math.abs(p.m)) + " for each 1 to the right."],
+        ["yint", "It crosses the y-axis at " + pt(0, F.yint) + "."],
+        ["xint", F.xint == null ? (p.b === 0 ? "It lies on the x-axis." : "It never crosses the x-axis.") : "It crosses the x-axis at " + pt(F.xint, 0) + "."]]
+    },
+    circle: {
+      view: () => Object.assign({square: true}, std), pkey: "x<sup>2</sup> + y<sup>2</sup> = 9",
+      eq: p => { const sq = (v, h) => (h === 0 ? v : xmh(h, v)) + "<sup>2</sup>"; return [["main", sq("x", p.h) + " + " + sq("y", p.k) + " = " + num(p.r * p.r)]]; },
+      facts: p => ({cx: p.h, cy: p.k, r: p.r, r2: p.r * p.r}),
+      draw(p, G) { const ring = (h, k, r) => Array.from({length: 181}, (_, i) => [h + r * Math.cos(i * PI / 90), k + r * Math.sin(i * PI / 90)]);
+        G.path(ring(0, 0, 3), "parent"); G.path(ring(p.h, p.k, p.r), "main"); G.seg(p.h, p.k, p.h + p.r, p.k, "guide", "radius"); G.dot(p.h, p.k, "center"); },
+      say: (p, F) => [["center", "Center " + pt(p.h, p.k) + "."], ["r", "Radius " + num(p.r) + "."], ["r2", "The right side is the radius times itself: " + num(F.r2) + "."]]
+    },
+    shift: {
+      view: () => std, parent: p => SHAPE[p.fn].f, pkey: p => "y = " + SHAPE[p.fn].name, corner: p => [p.h], pcorner: () => [0],
+      f: p => x => p.a * SHAPE[p.fn].f(x - p.h) + p.k,
+      eq: p => [["main", "y = " + SHAPE[p.fn].eq(p.a, p.h) + plus(p.k)]],
+      facts: p => ({dx: p.h, dy: p.k, flip: p.a < 0, tall: Math.abs(p.a), same: p.a === 1 && p.h === 0 && p.k === 0}),
+      marks(p, G) { G.dot(p.h, p.k); },
+      say: (p, F) => F.same ? [["same", "It is the same as the dashed graph."]] : [
+        ["dx", p.h === 0 ? "Not moved left or right." : "Moved " + (p.h > 0 ? "right " : "left ") + num(Math.abs(p.h)) + "."],
+        ["dy", p.k === 0 ? "Not moved up or down." : "Moved " + (p.k > 0 ? "up " : "down ") + num(Math.abs(p.k)) + "."],
+        ["tall", F.tall === 1 ? "Same height." : F.tall > 1 ? "Stretched. It is " + num(F.tall) + " times as tall." : "Shrunk. It is " + num(F.tall) + " times as tall."],
+        ["flip", F.flip ? "Flipped over the x-axis." : "Not flipped."]]
+    },
+    quad: {
+      view: () => std, parent: () => x => x * x, pkey: "y = x<sup>2</sup>",
+      f: p => x => p.a * (x - p.h) * (x - p.h) + p.k,
+      eq: p => [["main", "f(x) = " + coef(p.a) + xmh(p.h) + "<sup>2</sup>" + plus(p.k)]],
+      facts(p) { const q = -p.k / p.a, roots = q < -1e-12 ? [] : q < 1e-12 ? [p.h] : [p.h - Math.sqrt(q), p.h + Math.sqrt(q)];
+        return {vx: p.h, vy: p.k, opens: p.a > 0 ? "up" : "down", yint: p.a * p.h * p.h + p.k, roots, nroots: roots.length}; },
+      marks(p, G, F) { G.vline(p.h, "guide", "axis"); F.roots.forEach(r => G.dot(r, 0)); G.dot(0, F.yint); G.dot(p.h, p.k, "vertex"); },
+      say: (p, F) => [["vertex", "Vertex " + pt(p.h, p.k) + "."], ["opens", "It opens " + F.opens + ". The vertex is the " + (p.a > 0 ? "lowest" : "highest") + " point."],
+        ["axis", "Axis of symmetry: x = " + num(p.h) + "."], ["yint", "It crosses the y-axis at " + pt(0, F.yint) + "."],
+        ["roots", F.nroots === 0 ? "It does not touch the x-axis." : F.nroots === 1 ? "It touches the x-axis at x = " + nn(F.roots[0]) + "." : "It crosses the x-axis at " + ab(F.roots[0], F.roots[1]) + "x = " + nn(F.roots[0]) + " and x = " + nn(F.roots[1]) + "."]]
+    },
+    poly: {   // y = a (x - z1)^m1 (x - z2)^m2 ...; the dashed graph is where it started
+      view: () => ({x: [-6, 6], y: [-12, 12], xs: 2, ys: 4}),
+      fac(p, cfg) { const m = {}; cfg.opts.factors.forEach(q => { const z = p[q.z], k = typeof q.m === "string" ? p[q.m] : q.m; m[z] = (m[z] || 0) + k; }); return Object.keys(m).map(Number).sort((u, w) => u - w).map(z => [z, m[z]]); },
+      f: (p, cfg) => { const fs = FAM.poly.fac(p, cfg); return x => fs.reduce((y, q) => y * Math.pow(x - q[0], q[1]), p.a); },
+      eq: (p, cfg) => [["main", "y = " + coef(p.a) + FAM.poly.fac(p, cfg).sort((u, w) => (w[0] === 0) - (u[0] === 0)).map(q => (q[0] === 0 ? "x" : xmh(q[0])) + (q[1] > 1 ? "<sup>" + q[1] + "</sup>" : "")).join("")]],
+      facts(p, cfg) { const fs = FAM.poly.fac(p, cfg), deg = fs.reduce((n, q) => n + q[1], 0), right = p.a > 0 ? "up" : "down", left = deg % 2 === 0 ? right : (right === "up" ? "down" : "up");
+        return {deg, right, left, zeros: fs.map(q => q[0]), zkey: fs.map(q => q[0]).join(","), touches: fs.filter(q => q[1] % 2 === 0).length, yint: fs.reduce((y, q) => y * Math.pow(-q[0], q[1]), p.a), fs}; },
+      marks(p, G, F) { F.zeros.forEach(z => G.dot(z, 0)); G.dot(0, F.yint); },
+      say: (p, F) => [["deg", "Degree " + F.deg + "."], ["ends", "The left end goes " + F.left + ". The right end goes " + F.right + "."]]
+        .concat(F.fs.map((q, i) => ["zero" + i, "Zero at x = " + num(q[0]) + ": the graph " + (q[1] % 2 ? "crosses." : "touches and turns back.")]))
+        .concat([["yint", "It crosses the y-axis at " + pt(0, F.yint) + "."]])
+    },
+    rational: {
+      view: () => std, parent: () => x => 1 / x, dense: 1200, key: () => "Dashed gray: y = 1/x. Solid: your graph. Thin lines: its asymptotes.",
+      f: p => x => p.a / (x - p.h) + p.k,
+      eq: p => [["main", "y = " + num(p.a) + "/" + xmh(p.h) + plus(p.k)]],
+      facts: p => ({va: p.h, ha: p.k, neg: p.a < 0, xint: p.k === 0 ? null : p.h - p.a / p.k, yint: p.h === 0 ? null : -p.a / p.h + p.k}),
+      marks(p, G, F) { G.vline(p.h); G.hline(p.k); if (F.xint != null) G.dot(F.xint, 0); if (F.yint != null) G.dot(0, F.yint); },
+      say: (p, F) => [["va", "Vertical asymptote: x = " + num(p.h) + "."], ["ha", "Horizontal asymptote: y = " + num(p.k) + "."],
+        ["xint", F.xint == null ? "It never crosses the x-axis." : "It crosses the x-axis at " + pt(F.xint, 0) + "."],
+        ["yint", F.yint == null ? "It never crosses the y-axis." : "It crosses the y-axis at " + pt(0, F.yint) + "."]]
+    },
+    inverse: {   // f(x) = mx + b and its inverse, mirror pictures across y = x
+      view: () => Object.assign({square: true}, std), key: () => "Solid: f. Long dashes: its inverse. Dashed gray: the mirror line y = x.",
+      eq(p) { const n = 1 / p.m, inv = p.m === 1 ? "x" + plus(-p.b) : p.m === -1 ? MN + "x" + plus(p.b) : Number.isInteger(n) ? coef(n) + xmh(p.b) : (p.m < 0 ? MN : "") + xmh(p.b) + "/" + num(Math.abs(p.m));
+        return [["main", "f(x) = " + coef(p.m) + "x" + plus(p.b)], ["two", "f<sup>" + MN + "1</sup>(x) = " + inv]]; },
+      facts: p => ({fm: p.m, fb: p.b, im: 1 / p.m, ib: -p.b / p.m, f1: p.m + p.b, same: (p.m === -1) || (p.m === 1 && p.b === 0), meet: p.m === 1 ? null : p.b / (1 - p.m)}),
+      draw(p, G, F) { G.curve(x => x, "parent"); G.curve(x => p.m * x + p.b, "main"); G.curve(x => (x - p.b) / p.m, "two"); G.dot(1, F.f1, "p"); G.dot(F.f1, 1, "q"); },
+      say: (p, F) => [["f1", "f takes 1 to " + num(F.f1) + ". Its point is " + pt(1, F.f1) + "."], ["back", "The inverse takes " + num(F.f1) + " back to 1. Its point is " + pt(F.f1, 1) + "."],
+        ["meet", F.same ? "The two graphs are the same line." : F.meet == null ? "The two graphs never meet." : "The two graphs meet at " + pt(F.meet, F.meet) + ", on the mirror line."]]
+    },
+    exp: {
+      view: () => std, parent: () => x => Math.pow(2, x), key: () => "Dashed gray: y = 2<sup>x</sup>. Solid: your graph. Thin line: its asymptote.",
+      f: p => x => p.a * Math.pow(p.b, x - p.h) + p.k,
+      eq: p => [["main", "f(x) = " + (p.a === 1 ? "" : p.a === -1 ? MN : num(p.a) + " &middot; ") + (Number.isInteger(p.b) ? p.b : "(" + frac(p.b) + ")") + "<sup>" + xin(p.h) + "</sup>" + plus(p.k)]],
+      facts: p => ({ha: p.k, yint: p.a * Math.pow(p.b, -p.h) + p.k, kind: p.b > 1 ? "growth" : "decay", dir: (p.a > 0) === (p.b > 1) ? "rises" : "falls", base: p.b}),
+      marks(p, G, F) { G.hline(p.k); G.dot(0, F.yint); },
+      say: (p, F) => [["base", "Base " + frac(p.b) + (p.b > 1 ? ". It is bigger than 1." : ". It is between 0 and 1.")], ["dir", "The graph " + F.dir + " from left to right."],
+        ["ha", "Horizontal asymptote: y = " + num(p.k) + "."], ["yint", "It crosses the y-axis at " + pt(0, F.yint) + "."]]
+    },
+    log: {
+      view: () => std, parent: () => x => Math.log2(x), key: () => "Dashed gray: y = log<sub>2</sub>(x). Solid: your graph. Thin line: its asymptote.",
+      f: p => x => Math.log(x - p.h) / Math.log(p.b) + p.k,
+      eq: p => [["main", "y = log" + (p.b === 10 ? "" : "<sub>" + frac(p.b) + "</sub>") + "(" + xin(p.h) + ")" + plus(p.k)]],
+      facts: p => ({va: p.h, xint: p.h + Math.pow(p.b, -p.k), kx: p.h + 1, ky: p.k, dir: p.b > 1 ? "rises" : "falls"}),
+      marks(p, G, F) { G.vline(p.h); G.dot(F.xint, 0); G.dot(F.kx, F.ky, "key"); },
+      say: (p, F) => [["va", "Vertical asymptote: x = " + num(p.h) + "."], ["dom", "Domain: x is bigger than " + num(p.h) + "."], ["key", "It passes through " + pt(F.kx, F.ky) + "."],
+        ["xint", "It crosses the x-axis at " + pt(F.xint, 0) + "."], ["dir", "The graph " + F.dir + " from left to right."]]
+    },
+    model: {   // A(t) = A0 e^(kt)
+      view: () => ({x: [0, 20], y: [0, 400], xs: 5, ys: 100, names: ["t", "A"]}),
+      f: p => t => p.s * Math.exp(p.k * t),
+      eq: p => [["main", "A(t) = " + num(p.s) + (p.k === 0 ? "" : "e<sup>" + num(p.k) + "t</sup>")]],
+      facts: p => ({start: p.s, kind: p.k > 0 ? "growth" : p.k < 0 ? "decay" : "flat", T: p.k === 0 ? null : Math.LN2 / Math.abs(p.k)}),
+      marks(p, G, F) { G.dot(0, p.s); if (F.T != null) { const y = p.k > 0 ? 2 * p.s : p.s / 2; G.seg(F.T, 0, F.T, y, "guide"); G.seg(0, y, F.T, y, "guide"); G.dot(F.T, y, "T"); } },
+      say: (p, F) => [["start", "It starts at " + num(p.s) + "."],
+        ["kind", p.k === 0 ? "k is 0. The amount stays the same." : p.k > 0 ? "k is positive. This is growth." : "k is negative. This is decay."]]
+        .concat(F.T == null ? [] : [["T", (p.k > 0 ? "The amount doubles " : "Half is left ") + ab(F.T) + "every " + nn(F.T) + "."]])
+    },
+    trig: {   // y = A fn(Bx - C) + D
+      view: () => ({x: [-2.2 * PI, 2.2 * PI], y: [-6, 6], xs: PI / 2, xq: 0.5, xpi: true, ys: 2}), parent: p => FN[p.fn], dense: 1200,
+      key: p => "Dashed gray: y = " + p.fn + "(x). Solid: your graph." + (p.fn === "sin" || p.fn === "cos" ? " Thin line: the midline." : " Thin lines: asymptotes.") + (p.fn === "sec" ? " Thin wave: the cosine wave it comes from." : p.fn === "csc" ? " Thin wave: the sine wave it comes from." : ""),
+      f: p => x => p.A * FN[p.fn](p.B * x - p.C * PI) + p.D,
+      eq: p => [["main", "y = " + (p.A === 1 ? "" : p.A === -1 ? MN : num(p.A) + " ") + p.fn + "(" + (p.B === 1 ? "x" : ratio(p.B)[1] > 1 ? "x/" + ratio(p.B)[1] : num(p.B) + "x") + plus(-p.C, piS) + ")" + plus(p.D)]],
+      facts(p) { const wave = p.fn === "sin" || p.fn === "cos", tanlike = p.fn === "tan" || p.fn === "cot", per = (tanlike ? 1 : 2) / p.B, F = {fn: p.fn, period: per * PI, perq: per, shift: p.C / p.B * PI, shq: p.C / p.B, mid: p.D, flip: p.A < 0};
+        if (wave) { F.amp = Math.abs(p.A); F.max = p.D + F.amp; F.min = p.D - F.amp; }
+        else { const first = ((p.fn === "tan" || p.fn === "sec") ? p.C + 0.5 : p.C) / p.B, gap = 1 / p.B; F.gapq = gap; F.asq = []; for (let q = first - gap * Math.ceil((first + 2.2) / gap); q <= 2.2 + 1e-9; q += gap) if (q >= -2.2 - 1e-9) F.asq.push(+q.toFixed(9)); F.asym = F.asq.map(q => q * PI);
+          if (!tanlike) { F.low = p.D + Math.abs(p.A); F.high = p.D - Math.abs(p.A); } }
+        return F; },
+      draw(p, G, F) { G.curve(FN[p.fn], "parent", null, null, 1200);
+        if (F.asq) F.asq.forEach(q => G.vline(q * PI)); else G.hline(p.D, "guide", "midline");
+        if (p.fn === "sec" || p.fn === "csc") G.curve(x => p.A * FN[p.fn === "sec" ? "cos" : "sin"](p.B * x - p.C * PI) + p.D, "guide");
+        G.curve(FAM.trig.f(p), "main", null, null, 1200); },
+      say(p, F) { const sh = ["shift", F.shq === 0 ? "No shift left or right." : "Shifted " + (F.shq > 0 ? "right " : "left ") + piS(Math.abs(F.shq)) + "."], per = ["period", "Period " + piS(F.perq) + "."];
+        if (F.amp != null) return [["amp", "Amplitude " + num(F.amp) + "."], per, sh, ["mid", "Midline y = " + num(p.D) + "."], ["range", "Highest " + num(F.max) + ". Lowest " + num(F.min) + "."]].concat(p.A < 0 ? [["flip", "Flipped upside down."]] : []);
+        const as = ["asym", F.asq.length ? "One asymptote is x = " + piS(F.asq.reduce((b, q) => Math.abs(q) < Math.abs(b) - 1e-9 || (near(Math.abs(q), Math.abs(b)) && q > b) ? q : b)) + ". They are " + piS(F.gapq) + " apart." : "No asymptote in this picture."];
+        return F.low == null ? [per, as, sh, ["none", "No highest or lowest point."]] : [per, as, sh, ["low", "The cups that open up sit on y = " + num(F.low) + "."], ["high", "The cups that open down hang from y = " + num(F.high) + "."]]; }
+    },
+    angle: {   // one angle in standard position, in degrees
+      view: () => ({x: [-1.5, 1.5], y: [-1.5, 1.5], xs: 1, ys: 1, square: true, nonum: true}), key: () => "Dashed gray: the starting side. Solid: the ending side. The curl shows the turn.",
+      eq: p => [["main", "&theta; = " + num(p.t) + DG + " = " + piS(p.t / 180) + " radians"]],
+      facts: p => ({deg: p.t, radq: p.t / 180, quad: quadOf(p.t), cot: ((p.t % 360) + 360) % 360, neg: p.t < 0, big: p.t > 360}),
+      draw(p, G) { const a = p.t * PI / 180, n = Math.max(2, Math.ceil(Math.abs(p.t) / 3)), arc = [];
+        for (let i = 0; i <= n; i++) { const u = a * i / n; arc.push([(0.32 + 0.06 * Math.abs(u)) * Math.cos(u), (0.32 + 0.06 * Math.abs(u)) * Math.sin(u)]); }
+        G.seg(0, 0, 1.35, 0, "parent", "parent"); if (p.t !== 0) G.path(arc, "guide", "arc"); G.seg(0, 0, 1.3 * Math.cos(a), 1.3 * Math.sin(a), "main", "main"); G.dot(1.3 * Math.cos(a), 1.3 * Math.sin(a), "tip");
+        [["I", 1.2, 1.2], ["II", -1.2, 1.2], ["III", -1.2, -1.2], ["IV", 1.2, -1.2]].forEach(q => G.word(q[1], q[2], q[0], "middle", 0.35)); },
+      say: (p, F) => [["rad", num(p.t) + DG + " is " + piS(F.radq) + " radians."], ["turn", p.t === 0 ? "No turn yet." : p.t > 0 ? "It turns counterclockwise." : "It turns clockwise."],
+        ["quad", F.quad ? "It ends in Quadrant " + F.quad + "." : "It ends on an axis."], ["cot", "It ends in the same place as " + num(F.cot) + DG + "."]]
+    },
+    ucircle: {   // a point on the unit circle. opts.deg: sliders in degrees, with the reference angle
+      view: () => ({x: [-1.4, 1.4], y: [-1.4, 1.4], xs: 1, ys: 1, square: true}), key: () => "Dashed gray: the unit circle. Long dashes: the cosine side. Short dashes: the sine side.",
+      rad: (p, cfg) => cfg.opts && cfg.opts.deg ? p.t * PI / 180 : p.t * PI,
+      name: (p, cfg) => cfg.opts && cfg.opts.deg ? num(p.t) + DG : piS(p.t),
+      eq(p, cfg) { const a = FAM.ucircle.rad(p, cfg); return [["main", (cfg.opts && cfg.opts.deg ? "&theta; = " : "t = ") + FAM.ucircle.name(p, cfg) + ": the point is (" + exact(Math.cos(a)) + ", " + exact(Math.sin(a)) + ")"]]; },
+      facts(p, cfg) { const a = FAM.ucircle.rad(p, cfg), c = Math.cos(a), s = Math.sin(a), d = Math.round(a * 180 / PI), m = ((d % 360) + 360) % 360, und = Math.abs(c) < 1e-9, z = v => Math.abs(v) < 1e-9 ? 0 : v;
+        return {cos: z(c), sin: z(s), tan: und ? null : z(s / c), tanU: und, quad: quadOf(d), ref: m <= 90 ? m : m <= 180 ? 180 - m : m <= 270 ? m - 180 : 360 - m, sinS: Math.sign(z(s)), cosS: Math.sign(z(c)), deg: d}; },
+      draw(p, G, F, cfg) { const a = FAM.ucircle.rad(p, cfg), c = Math.cos(a), s = Math.sin(a);
+        G.path(Array.from({length: 181}, (_, i) => [Math.cos(i * PI / 90), Math.sin(i * PI / 90)]), "parent");
+        G.seg(0, 0, c, 0, "two", "cos"); G.seg(c, 0, c, s, "guide thick", "sin"); G.seg(0, 0, c, s, "main", "main"); G.dot(c, s, "tip"); },
+      say(p, F, cfg) { const n = FAM.ucircle.name(p, cfg), sg = v => v > 0 ? "positive" : v < 0 ? "negative" : "0", tan = ["tan", F.tanU ? "tan is not defined here. You cannot divide by 0." : "tan = " + exact(F.tan) + "."];
+        if (cfg.opts && cfg.opts.deg) return [["quad", F.quad ? n + " ends in Quadrant " + F.quad + "." : n + " ends on an axis."], ["ref", "Reference angle: " + num(F.ref) + DG + "."], ["signs", "sin is " + sg(F.sinS) + ". cos is " + sg(F.cosS) + "."], ["sin", "sin = " + exact(F.sin) + "."], ["cos", "cos = " + exact(F.cos) + "."], tan];
+        return [["cos", "cos = " + exact(F.cos) + ". That is how far right or left the point is."], ["sin", "sin = " + exact(F.sin) + ". That is how far up or down the point is."], tan]; }
+    },
+    secant: {   // the difference quotient of f(x) = x^2
+      view: () => ({x: [-5, 5], y: [-3, 12], xs: 1, ys: 3}), key: () => "Dashed gray: f(x) = x<sup>2</sup>. Solid: the secant line. Thin lines: the rise and the run.",
+      eq: p => { const q = p.x + p.h; return [["main", "(f(" + n4(q) + ") " + MN + " f(" + n4(p.x) + ")) / " + n4(p.h) + " = (" + n4(q * q) + " " + MN + " " + n4(p.x * p.x) + ") / " + n4(p.h) + " = " + n4(2 * p.x + p.h)]]; },
+      facts: p => ({slope: 2 * p.x + p.h, x: p.x, h: p.h, px: p.x, py: p.x * p.x, qx: p.x + p.h, qy: (p.x + p.h) * (p.x + p.h)}),
+      draw(p, G, F) { const m = F.slope; G.curve(x => x * x, "parent"); G.seg(F.px, F.py, F.qx, F.py, "guide", "run"); G.seg(F.qx, F.py, F.qx, F.qy, "guide", "rise"); G.curve(x => m * (x - F.px) + F.py, "main"); G.dot(F.px, F.py, "p"); G.dot(F.qx, F.qy, "q"); },
+      say: (p, F) => [["pts", "The line goes through (" + n4(F.px) + ", " + n4(F.py) + ") and (" + n4(F.qx) + ", " + n4(F.qy) + ")."], ["rise", "Rise " + n4(F.qy - F.py) + ". Run " + n4(p.h) + "."], ["slope", "Secant slope: " + n4(F.slope) + "."], ["rule", "The short way: 2x + h = " + n4(F.slope) + "."]]
+    },
+    arc: {   // an inverse trig function: put a number in, get an angle out
+      IN: {asin: [-1, -Math.sqrt(3) / 2, -Math.SQRT1_2, -0.5, 0, 0.5, Math.SQRT1_2, Math.sqrt(3) / 2, 1], atan: [-Math.sqrt(3), -1, -Math.sqrt(3) / 3, 0, Math.sqrt(3) / 3, 1, Math.sqrt(3)]},
+      g: {asin: Math.asin, acos: Math.acos, atan: Math.atan}, nm: {asin: "sin", acos: "cos", atan: "tan"},
+      val: p => { const l = FAM.arc.IN[p.fn] || FAM.arc.IN.asin; return l[Math.min(p.i, l.length - 1)]; },
+      view: p => ({x: p.fn === "atan" ? [-2.5, 2.5] : [-1.5, 1.5], y: p.fn === "acos" ? [-0.7, 3.8] : [-2.25, 2.25], xs: 0.5, ys: PI / 4, yq: 0.25}),
+      key: p => "Dashed gray: y = " + FAM.arc.nm[p.fn] + "<sup>" + MN + "1</sup>(x). Solid: go up or down from x to the curve. Long dashes: go across to read the angle.",
+      eq: p => { const v = FAM.arc.val(p); return [["main", FAM.arc.nm[p.fn] + "<sup>" + MN + "1</sup>(" + exact(v) + ") = " + piS(FAM.arc.g[p.fn](v) / PI)]]; },
+      facts: p => { const v = FAM.arc.val(p), a = FAM.arc.g[p.fn](v); return {fn: p.fn, x: v, out: a, outq: a / PI, deg: Math.round(a * 180 / PI)}; },
+      draw(p, G, F) { G.curve(FAM.arc.g[p.fn], "parent", p.fn === "atan" ? null : -1, p.fn === "atan" ? null : 1, 400); G.seg(F.x, 0, F.x, F.out, "main", "up"); G.seg(0, F.out, F.x, F.out, "two", "over"); G.dot(F.x, 0, "in"); G.dot(F.x, F.out, "tip"); },
+      say: (p, F) => { const n = FAM.arc.nm[p.fn]; return [["out", "The answer is the angle " + piS(F.outq) + ". That is " + num(F.deg) + DG + "."], ["why", "Check: " + n + "(" + piS(F.outq) + ") = " + exact(F.x) + "."],
+        ["range", "The answer always stays between " + (p.fn === "acos" ? "0 and " + PIS : MN + PIS + "/2 and " + PIS + "/2") + "."]]; }
+    },
+    meet: {   // where a curve meets a level line: the answers to an equation
+      view: (p, cfg) => cfg.opts.kind === "exp" ? {x: [-2, 4], y: [-2, 12], xs: 1, ys: 2} : {x: [0, 2 * PI], y: [-2, 2], xs: PI / 2, xq: 0.5, xpi: true, ys: 1},
+      lv: (p, cfg) => cfg.opts.kind === "exp" ? p.c : [-1.5, -1, -Math.sqrt(3) / 2, -Math.SQRT1_2, -0.5, 0, 0.5, Math.SQRT1_2, Math.sqrt(3) / 2, 1, 1.5][p.c],
+      val: (p, cfg) => FAM.meet.lv(p, cfg),
+      key: (p, cfg) => cfg.opts.kind === "exp" ? "Dashed gray: y = 2<sup>x</sup>. Long dashes: y = " + p.b + "<sup>x</sup>. Solid: the level line." : "Dashed gray: one turn of y = " + p.fn + "(x). Solid: the level line.",
+      eq: (p, cfg) => [["main", (cfg.opts.kind === "exp" ? p.b + "<sup>x</sup>" : p.fn + "(x)") + " = " + (cfg.opts.kind === "exp" ? num(p.c) : exact(FAM.meet.lv(p, cfg)))]],
+      facts(p, cfg) { const c = FAM.meet.lv(p, cfg);
+        if (cfg.opts.kind === "exp") return {level: c, sols: c > 0 ? [Math.log(c) / Math.log(p.b)] : [], count: c > 0 ? 1 : 0, sol: c > 0 ? Math.log(c) / Math.log(p.b) : null, base: p.b};
+        let s = []; if (Math.abs(c) <= 1 + 1e-12) { const a = p.fn === "sin" ? Math.asin(c) : Math.acos(c); s = p.fn === "sin" ? [a, PI - a] : [a, 2 * PI - a]; s = s.map(u => ((u % (2 * PI)) + 2 * PI) % (2 * PI)).map(u => near(u, 2 * PI) ? 0 : u).sort((u, w) => u - w).filter((u, i, l) => !i || !near(u, l[i - 1])); }
+        return {fn: p.fn, level: c, sols: s, count: s.length, sol0: s.length ? s[0] : null, sol1: s.length > 1 ? s[1] : null}; },
+      draw(p, G, F, cfg) { const ex = cfg.opts.kind === "exp";
+        if (ex) G.curve(x => Math.pow(2, x), "parent"); G.curve(ex ? (x => Math.pow(p.b, x)) : FN[p.fn], ex ? "two" : "parent", null, null, 400); G.curve(() => F.level, "main");
+        F.sols.forEach(s => { G.seg(s, 0, s, F.level, "guide", "drop"); G.dot(s, F.level, "hit"); G.dot(s, 0, "ans"); }); },
+      say(p, F, cfg) { const ex = cfg.opts.kind === "exp", sh = s => ex ? nn(s) : (ratio(s / PI, 12) ? piS(s / PI) : num(s)), rough = ex && F.count ? ab(F.sol) : "";
+        return [["count", F.count === 0 ? "They never meet. There is no answer." : F.count === 1 ? "They meet one time." : "They meet " + F.count + " times in one turn."]]
+          .concat(F.count ? [["sols", (F.count === 1 ? "The answer is " + rough + "x = " : "The answers are x = ") + F.sols.map(sh).join(" and x = ") + "."]] : [["why", ex ? "A power of " + p.b + " is never 0 or negative." : (p.fn === "sin" ? "Sine" : "Cosine") + " is never " + (F.level > 0 ? "bigger than 1." : "smaller than " + MN + "1.")]])
+          .concat(ex && F.count ? [["how", "By the rule: x = ln " + num(F.level) + " / ln " + p.b + (rough ? " &asymp; " : " = ") + nn(F.sol) + "."]] : []); }
+    }
+  };
+
+  /* ---------- one lab on the page */
+  const LABS = new Map();   // the labs that are on the page now, by their element
+  function cfgOf(tid) { return typeof LAB_CFG === "object" && LAB_CFG ? LAB_CFG[tid] : null; }
+  function vals(s, p) { if (s.by) return s.by[p[s.byKey]] || s.by[Object.keys(s.by)[0]]; if (s.values) return s.values; const out = []; for (let v = s.min; v <= s.max + 1e-9; v += s.step) out.push(+v.toFixed(6)); return out; }
+  function shown(s, v) { return s.unit === "pi" ? piS(v) : s.unit === "deg" ? num(v) + DG : s.show === "frac" ? frac(v) : s.show === "exact" ? exact(v) : num(v); }
+  function need(x) { if (typeof x !== "string") return x; const m = /^(-?)(\d*)pi(?:\/(\d+))?$/.exec(x); return m ? (m[1] ? -1 : 1) * (m[2] ? +m[2] : 1) * PI / (m[3] ? +m[3] : 1) : x; }
+  function met(goal, F) {
+    return Object.keys(goal.need).every(k => { const w = need(goal.need[k]), v = F[k];
+      if (Array.isArray(w)) return typeof v === "number" && v >= w[0] - 1e-9 && v <= w[1] + 1e-9;
+      if (typeof w === "number") return Array.isArray(v) ? v.some(u => near(u, w, 1e-6)) : typeof v === "number" && near(v, w, 1e-6);
+      return v === w; });
+  }
+  function html(tid) {   // what goes into the page; the lab itself is built when the page is on screen
+    const c = cfgOf(tid); if (!c) return "";
+    return `<div class="lab tex2jax_ignore" data-lab="${esc(tid)}"><p class="lablead">${c.lead || "Move a slider. Watch the graph change."}</p><div class="labin"><p class="muted">The graph is loading.</p></div></div>`;
+  }
+  function start(c, keep) { const p = {}; if (c.pick) p[c.pick.id] = keep || c.pick.start || c.pick.options[0][0]; c.sliders.forEach(s => { p["#" + s.id] = Math.max(0, vals(s, p).findIndex(v => near(v, s.start))); }); return p; }
+  function params(L) { const p = {}; if (L.c.pick) p[L.c.pick.id] = L.st[L.c.pick.id]; L.c.sliders.forEach(s => { const l = vals(s, p); L.st["#" + s.id] = Math.max(0, Math.min(l.length - 1, L.st["#" + s.id])); p[s.id] = s.raw ? L.st["#" + s.id] : l[L.st["#" + s.id]]; }); return p; }
+  function mount(root) {
+    (root || document).querySelectorAll(".lab[data-lab]:not([data-on])").forEach(el => {
+      const c = cfgOf(el.dataset.lab), fam = c && FAM[c.family]; if (!fam) return;
+      el.dataset.on = "1";
+      const L = {el, c, fam, st: start(c), done: [], id: "lab" + (++uid)};
+      L.p0 = params({c, st: start(c)});
+      try { const d = store.get("lab." + el.dataset.lab, null); if (d && Array.isArray(d.done)) L.done = c.goals.map((_, i) => !!d.done[i]); } catch (e) {}
+      const p0 = params(L);
+      el.querySelector(".labin").innerHTML = `<div class="labtop"><div class="labfig"></div><p class="labeq" aria-label="The equation now"></p></div>
+        <p class="labkey"></p>
+        ${c.pick ? `<div class="labpick" role="group" aria-label="${esc(c.pick.label)}"><span class="lpl">${c.pick.label}</span>${c.pick.options.map(o => `<button class="chip" data-act="lab-pick" data-v="${o[0]}" aria-pressed="${o[0] === L.st[c.pick.id]}">${o[1]}</button>`).join("")}</div>` : ""}
+        <div class="labsl">${c.sliders.map(s => `<div class="lsl" data-s="${s.id}"><div class="ltop"><label for="${L.id}-${s.id}">${s.label}</label><output class="lval" for="${L.id}-${s.id}"></output></div><div class="lrow">
+          <button class="lstep" data-act="lab-step" data-d="-1" aria-label="${esc(txt(s.label).split(":")[0])} down one step">${MN}</button>
+          <input type="range" id="${L.id}-${s.id}" data-s="${s.id}" min="0" max="${vals(s, p0).length - 1}" step="1" value="${L.st["#" + s.id]}">
+          <button class="lstep" data-act="lab-step" data-d="1" aria-label="${esc(txt(s.label).split(":")[0])} up one step">+</button></div></div>`).join("")}</div>
+        <p><button class="btn" data-act="lab-reset">Reset</button></p>
+        <div class="labsay"><p class="lh">What changed</p><p class="lsay" aria-live="polite"></p></div>
+        <div class="labgoals"><p class="lh">Try this</p><ul>${c.goals.map((g, i) => `<li data-g="${i}"><span class="ltick" aria-hidden="true"></span><span class="lgs">${g.say}</span> <b class="ldone"></b></li>`).join("")}</ul></div>
+        <p class="labnote"><b>What to notice:</b> ${c.notice}</p>`;
+      LABS.set(el, L); draw(L);
+      if (window.ResizeObserver) { L.ro = new ResizeObserver(() => { if (!el.isConnected) { L.ro.disconnect(); LABS.delete(el); return; } const w = Math.round(el.querySelector(".labfig").clientWidth); if (w && w !== L.w) draw(L); }); L.ro.observe(el.querySelector(".labfig")); }
+    });
+  }
+  function draw(L) {
+    const el = L.el, c = L.c, fam = L.fam, p = params(L), fig = el.querySelector(".labfig"); if (!fig) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, W = Math.max(240, Math.round(fig.clientWidth || 320)), v = fam.view(p, c);
+    const vh = window.innerHeight || 800;   // on a short screen the graph is shorter, so the sliders stay in view under it
+    const H = v.square ? Math.round(Math.min(W, 460, Math.max(230, vh * 0.45))) : Math.round(Math.max(230, Math.min(W * (W < 480 ? 0.9 : 0.62), 440, vh * 0.42)));
+    L.w = W; const bar = document.getElementById("bar"); el.style.setProperty("--labtop", ((bar && bar.offsetHeight) || 0) + "px");
+    const F = fam.facts(p, c), eqs = fam.eq(p, c), G = Graph(W, H, v, rem);
+    if (fam.draw) fam.draw(p, G, F, c);
+    else { G.curve(fam.parent ? fam.parent(p, c) : fam.f(L.p0, c), "parent", null, null, fam.dense, fam.pcorner && fam.pcorner(p, c)); G.curve(fam.f(p, c), "main", null, null, fam.dense, fam.corner && fam.corner(p, c)); if (fam.marks) fam.marks(p, G, F, c); }
+    fig.innerHTML = G.svg("Graph of " + txt(eqs.map(e => e[1]).join(" and ")));
+    el.querySelector(".labeq").innerHTML = eqs.map(e => `<span class="leq ${e[0]}" data-eq="${e[0]}">${e[1]}</span>`).join("");
+    const pk = typeof fam.pkey === "function" ? fam.pkey(p, c) : fam.pkey;
+    el.querySelector(".labkey").innerHTML = fam.key ? fam.key(p, c) : "Dashed gray: " + (pk || "where the graph started") + ". Solid: your graph.";
+    c.sliders.forEach(s => { const inp = el.querySelector(`input[data-s="${s.id}"]`), l = vals(s, p), i = L.st["#" + s.id], show = shown(s, s.raw ? fam.val(p, c) : l[i]);
+      if (+inp.max !== l.length - 1) inp.max = l.length - 1; if (+inp.value !== i) inp.value = i;
+      inp.setAttribute("aria-valuetext", txt(txt(s.label).split(":")[0] + " = " + show)); inp.closest(".lsl").querySelector(".lval").innerHTML = show;
+      const bs = inp.closest(".lrow").querySelectorAll(".lstep"); bs[0].disabled = i <= 0; bs[1].disabled = i >= l.length - 1; });
+    el.querySelector(".lsay").innerHTML = fam.say(p, F, c).map(s => `<span class="lf" data-f="${s[0]}">${s[1]}</span>`).join(" ");
+    let changed = false;
+    c.goals.forEach((g, i) => { const li = el.querySelector(`li[data-g="${i}"]`), now = met(g, F); if (now && !L.done[i]) { L.done[i] = true; changed = true; }
+      li.classList.toggle("done", !!L.done[i]); li.classList.toggle("now", now); li.querySelector(".ldone").textContent = L.done[i] ? "Done." : ""; });
+    if (changed) { try { store.set("lab." + el.dataset.lab, {done: L.done}); } catch (e) {} }
+    L.F = F; L.p = p;
+  }
+  function labOf(node) { const el = node && node.closest ? node.closest(".lab[data-on]") : null; return el ? LABS.get(el) : null; }
+  document.addEventListener("input", e => { const t = e.target; if (!t || t.type !== "range" || !t.dataset.s) return; const L = labOf(t); if (!L) return; L.st["#" + t.dataset.s] = +t.value; draw(L); });
+  document.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-act^='lab-']") : null, L = b && labOf(b); if (!L) return;
+    if (b.dataset.act === "lab-step") { const id = b.closest(".lsl").dataset.s; L.st["#" + id] += +b.dataset.d; draw(L); }
+    if (b.dataset.act === "lab-reset") { L.st = start(L.c, L.c.pick ? L.st[L.c.pick.id] : null); draw(L); }   // the sliders go back; the graph you picked stays
+    if (b.dataset.act === "lab-pick") { L.st[L.c.pick.id] = b.dataset.v; L.el.querySelectorAll("[data-act='lab-pick']").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(L); }
+  });
+  function redraw() { LABS.forEach((L, el) => { if (el.isConnected) draw(L); else { if (L.ro) L.ro.disconnect(); LABS.delete(el); } }); }
+  window.addEventListener("resize", redraw);
+
+  const api = {html, mount, redraw, has: tid => !!cfgOf(tid), after: tid => (cfgOf(tid) || {}).after};
+  /* Local testing only (?p1test=1): the test rig asks a lab for its facts at any slider position, to look for goals. */
+  try { if (new URLSearchParams(location.search).get("p1test")) api._t = {LABS, FAM, met, vals, start, cfgOf,
+    probe(tid, st) { const c = cfgOf(tid), L = {c, fam: FAM[c.family], st: Object.assign({}, st)}, p = params(L); return {p, F: FAM[c.family].facts(p, c), goals: c.goals.map(g => met(g, FAM[c.family].facts(p, c)))}; }}; } catch (e) {}
+  return api;
+})();
 /* ===================================================================== phase 1 add-on (site2/addon/addon.js)
    build_sites.py puts this file inside every course site, just before the boot code. It adds:
    one section per screen, text size buttons, the CAU Mathematics logo, one header block on every page,
@@ -2981,7 +3448,7 @@ const TS = (() => {
     if (fzI === was) return;
     store.set("fz", fzI); applyFz();
     const inBar = !!(from && from.closest && from.closest("#bar"));
-    renderSide(); renderTop(); refit();
+    renderSide(); renderTop(); refit(); LAB.redraw(); picRefit();
     const box = inBar ? $("#bar") : $("#side");
     const again = box && (box.querySelector(`[data-act="fz"][data-v="${dir}"]:not([disabled])`) || box.querySelector('[data-act="fz"]:not([disabled])'));
     if (again) again.focus();
@@ -3006,11 +3473,11 @@ const TS = (() => {
   function hdr(scope, t) {
     const code = screenCode(), tutor = S.mode === "t", tid = t ? t.id : "";
     return `<div class="hb" role="group" aria-label="Screen code and your practice">
-      ${code ? `<button class="codechip" id="codechip" data-act="showcode" title="${tutor ? "Send the student to this screen" : "Show your tutor this screen"}"><span>Screen code <b>${esc(code)}</b></span></button>`
+      ${code ? `<button class="codechip" id="codechip" data-act="showcode" aria-label="Screen code ${esc(code)}" title="${tutor ? "Send the student to this screen" : "Show your tutor this screen"}"><span><span class="lg">Screen code</span><span class="sm" aria-hidden="true">Code</span> <b>${esc(code)}</b></span></button>`
              : `<span class="hbx">No screen code on this screen</span>`}
-      <span class="hbx" id="hbsolved" data-scope="${scope}" data-tid="${esc(tid)}">${PZICON.check}<span><b>${solvedNow(scope, tid)}</b> solved in this ${scope === "topic" ? "topic" : "class"}</span></span>
-      <span class="hbx">${PZICON.practice}<span><b>${actDays()}</b>-day practice streak</span></span>
-      <button class="hbshare" data-act="go-code"><span>${tutor ? "Open a student's screen" : "Share my screen with a tutor"}</span></button></div>`;
+      <span class="hbx" id="hbsolved" data-scope="${scope}" data-tid="${esc(tid)}">${PZICON.check}<span><b>${solvedNow(scope, tid)}</b> solved<span class="lg"> in this ${scope === "topic" ? "topic" : "class"}</span></span></span>
+      <span class="hbx hbstreak">${PZICON.practice}<span><b>${actDays()}</b>-day <span class="lg">practice </span>streak</span></span>
+      <button class="hbshare" data-act="go-code" aria-label="${tutor ? "Open a student's screen" : "Share my screen with a tutor"}"><span>${tutor ? `Open a <span class="lg">student's </span>screen` : `Share my screen<span class="lg"> with a tutor</span>`}</span></button></div>`;
   }
   function hdrRefresh() {   // after an answer: the solved chip, and the line under the practice card
     const el = $("#hbsolved"), b = el && el.querySelector("b");
@@ -3095,11 +3562,23 @@ const TS = (() => {
     if (out.length < 2) return whole();
     return out.map((list, i) => `<div class="sub part">${wrap(renderBlocks(list, o))}${i === out.length - 1 ? (tail || "") : ""}</div>`).join("");
   }
+  function withLab(t, s) {   // phase 2: the "Move the graph" section goes right after the lesson it belongs to
+    if (!LAB.has(t.id)) return s;
+    let i = s.findIndex(x => x.key === LAB.after(t.id));
+    if (i < 0) i = s.findIndex(x => x.key === "see");
+    if (i < 0) for (let k = s.length - 1; k >= 0 && i < 0; k--) if (/^learn/.test(s[k].key)) i = k;
+    s.splice(i + 1, 0, {key: "lab", nav: "Move the graph", h: "Move the graph", html: LAB.html(t.id)});
+    return s;
+  }
   function enter(t) {   // before the sections are built: which view is this?
     if (S.tscreen !== "start" && S.tscreen !== "sec" && S.tscreen !== "all") S.tscreen = (S.anchor > 0 || (S.jump && (S.jump.secKey || S.jump.ex != null))) ? "sec" : "start";
     if (S.tscreen === "start" && S.mode === "t" && store.get("onepage", 0)) S.tscreen = "all";   // a tutor who chose the one-page view keeps it
   }
   function place(t, secs) {   // after the sections are built: land on the right screen
+    if (S.codeK) {   // opened by a screen code: its section number is from before the lab was put in (see SC_LAB)
+      const ck = S.codeK, L = labAt(secs); S.codeK = null;
+      if (ck.topic === t.id && S.tscreen === "sec") S.anchor = L < 0 ? ck.k : ck.k === SC_LAB ? L : ck.k >= L ? ck.k + 1 : ck.k;
+    }
     const j = S.jump;
     if (S.tscreen !== "all" && j && (j.secKey || j.ex != null)) {
       let k = j.ex != null ? secs.findIndex(x => x.key === "examples") : secs.findIndex(x => x.key === j.secKey);
@@ -3134,6 +3613,7 @@ const TS = (() => {
     if (k === "before") return "Skills to know first.";
     if (/^learn\d+$/.test(k)) return "";   // a lesson's own name says what it is
     if (k === "see") return "A picture that moves. Press play.";
+    if (k === "lab") return "Move a slider. Watch the graph change.";
     if (k === "examples") { const n = examplesOf(t).length; return n === 1 ? "1 example, one step at a time." : n + " examples, one step at a time."; }
     if (k === "mistakes") { const n = trapsOf(t).length; return n === 1 ? "1 mistake to avoid." : n + " mistakes to avoid."; }
     if (k === "practice") return "New problems. The site checks your answer.";
@@ -3176,6 +3656,7 @@ const TS = (() => {
   }
   function cls() { return S.tscreen === "all" ? " allpg" : " steps" + (S.tscreen === "sec" ? " secpg" : " startpg"); }
   function mount(app, t, secs) {   // after the page is on screen: the small "2 of 4" stepper and the Back and Next buttons
+    try { LAB.mount(app); } catch (e) { diag("The graph did not load: " + ((e && e.message) || e)); }
     if (S.tscreen !== "sec") return;
     const sec = app.querySelector(".tsec.scard"), foot = app.querySelector("#sfoot"); if (!sec || !foot) return;
     const k = S.anchor, s = secs[k], subs = [...sec.querySelectorAll(":scope > .sub, :scope > .animwrap")], n = subs.length;
@@ -3242,8 +3723,11 @@ const TS = (() => {
      section 0-39: that section. With a problem type it is the Practice problem; without one, the last field is the
        example or skill shown inside the section.
      section 47: the topic's START screen.   section 40-46: a practice exam (40 = the first exam in the menu).
-     topic 63: a class screen (section 0 = the class home, 40-46 = a practice exam with no problem yet). */
-  const SC_HOME = 63, SC_START = 47, SC_EXAM = 40;
+     topic 63: a class screen (section 0 = the class home, 40-46 = a practice exam with no problem yet).
+     section 39 (phase 2): the topic's "Move the graph" screen. It has a number of its own, so the numbers of the
+       other sections are the same as before the labs were added. A code made by the older site still opens the same section. */
+  const SC_HOME = 63, SC_START = 47, SC_EXAM = 40, SC_LAB = 39;
+  const labAt = secs => secs.findIndex(x => x.key === "lab");
   const screenFields0 = screenFields;
   screenFields = function () {
     const ok = f => f.every((v, i) => Number.isInteger(v) && v >= 0 && v < SC_RADIX[i]) ? f : null;
@@ -3266,7 +3750,9 @@ const TS = (() => {
       pi = 0;
       if (P.item && P.tid === S.topic && t && t.bank) { const kk = t.bank.types.indexOf(P.item.type); if (kk >= 0 && kk < 7 && P.item.idx < SC_RADIX[5]) { pt = kk + 1; pi = P.item.idx; } }
     }
-    return ok([tc, g, k >> 4, k & 15, pt, pi]);
+    const L = labAt(S.pageSecs), kc = L < 0 ? k : k === L ? SC_LAB : k > L ? k - 1 : k;   // the number in the code (see SC_LAB)
+    if (kc >= SC_LAB && k !== L) return null;
+    return ok([tc, g, kc >> 4, kc & 15, pt, pi]);
   };
   function openExam(course, bi, prob) {
     const b = examBlocks(course)[bi] || "Final";
@@ -3309,7 +3795,7 @@ const TS = (() => {
     if (k >= SC_EXAM && k < SC_START) { S.pendingProb = null; openExam(d.course, k - SC_EXAM, d.ptype >= 0 ? {tid: d.topic, ptype: d.ptype, pidx: d.pidx} : null); return ""; }
     S.pendingProb = d.ptype >= 0 ? {ptype: d.ptype, pidx: d.pidx} : null;
     if (k === SC_START) go("topic", {course: d.course, topic: d.topic, sec: 0, card: 0, anchor: 0, tscreen: "start", sub: 0});
-    else go("topic", {course: d.course, topic: d.topic, sec: 0, card: 0, anchor: k, tscreen: "sec", sub: d.ptype >= 0 ? 0 : d.pidx});
+    else { S.codeK = {topic: d.topic, k}; go("topic", {course: d.course, topic: d.topic, sec: 0, card: 0, anchor: k, tscreen: "sec", sub: d.ptype >= 0 ? 0 : d.pidx}); }   // place() turns the code's number into the section
     return "";
   };
 
@@ -3594,9 +4080,124 @@ const TS = (() => {
     out.innerHTML = total + list.map(one).join("");
   }
 
+  /* ------------------------------------------------------------------ phase 2: pictures that can be read on a phone
+     Every lesson figure, every moving picture and every picture in a question has a "readable width": the width at which
+     its smallest words are 16 px (times the text size the student picked). A picture is shown that wide when there is
+     room. When there is not, it gets a "Make this picture bigger" button. The button opens the picture in a layer over
+     the page at its readable width. There it slides sideways, and a moving picture still plays. */
+  /* A lesson figure is a drawing in points whose letters are shapes, not text. So the size of its smallest label is read
+     from the shapes: each set of letter shapes (one font at one size) is as tall as its tallest letter. Digits and capital
+     letters are about 0.667 of the font size tall, brackets about 0.75, and small letters with a tail (x and y) about 0.43.
+     A set with one lone shape (a raised 2) is not a label. When in doubt the guess is on the small side, so the picture is made bigger. */
+  function figMinPt(src) {
+    try {
+      const s = atob(String(src).split(",")[1] || ""), g = {}, re = /<(?:g|symbol)[^>]*id="glyph-?(\d+)-\d+"[^>]*>\s*<path[^>]*d="([^"]*)"/g, ure = /href="#glyph-?(\d+)-\d+"/g; let m;
+      while ((m = re.exec(s))) { const ys = (m[2].match(/-?\d*\.?\d+(?:e-?\d+)?/g) || []).filter((_, i) => i % 2).map(Number); if (!ys.length) continue;
+        const o = g[m[1]] || (g[m[1]] = {a: 0, d: 0, n: 0, u: 0}); o.a = Math.max(o.a, -Math.min.apply(null, ys)); o.d = Math.max(o.d, Math.max.apply(null, ys)); o.n++; }
+      while ((m = ure.exec(s))) if (g[m[1]]) g[m[1]].u++;
+      let pt = Infinity; Object.keys(g).forEach(k => { const o = g[k]; if (o.a < 2.8 || (o.n < 2 && o.u < 3)) return; pt = Math.min(pt, o.d < 0.35 ? o.a / 0.667 : o.a / o.d < 2.6 ? o.a / 0.43 : o.a / 0.75); });
+      return isFinite(pt) ? Math.max(4.5, Math.min(12, pt)) : 9;
+    } catch (e) { return 9; }
+  }
+  const PICS = new Map();   // box (what the button follows) -> {kind, el, box, btn, L}
+  let picRO = null;
+  function picKind(box) { return box.matches(".fig") ? "fig" : box.matches(".svgbox") ? "anim" : "svg"; }
+  function picMinFont(sv) {   // the smallest letters in a drawing, in the drawing's own units
+    let m = Infinity;
+    sv.querySelectorAll("text").forEach(t => { if (!(t.textContent || "").trim() && !t.dataset.tex && !t.id) return; const f = parseFloat(t.getAttribute("font-size")) || parseFloat(getComputedStyle(t).fontSize); if (f > 0) m = Math.min(m, f); });
+    return isFinite(m) ? Math.max(6, m) : 0;
+  }
+  function picWidth(p) {   // the readable width in px, or 0 when it is not known yet
+    const z = FZ[fzI];
+    if (p.kind === "fig") { const n = p.el.naturalWidth; if (!n) return 0; if (p.minf == null) p.minf = figMinPt(p.el.getAttribute("src")); return Math.round(n * 0.75 * 16 * z / p.minf); }
+    const vb = (p.el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number); if (!(vb[2] > 0)) return 0;
+    if (p.minf == null) p.minf = picMinFont(p.el);
+    return p.minf ? Math.min(2600, Math.round(vb[2] * 16 * z / p.minf)) : 0;
+  }
+  function picFit(p) {
+    if (!p.box.isConnected) { PICS.delete(p.box); if (picRO) picRO.unobserve(p.box); return; }
+    const L = picWidth(p); if (!L) return; p.L = L;
+    if (p.kind === "fig") p.el.style.width = L + "px";
+    else { p.el.style.width = "100%"; p.el.style.maxWidth = "min(100%, " + L + "px)"; p.el.style.height = "auto"; if (p.wrap) p.wrap.style.maxWidth = L + "px"; }
+    const w = p.el.getBoundingClientRect().width;
+    p.btn.hidden = !(w > 0 && w < L - 1);   // shown at its readable width: no button
+    p.box.dataset.pic = Math.round(w) + "/" + L;
+  }
+  function picAdd(box, el, wrap) {
+    if (PICS.has(box) || box.closest(".zoom")) return;
+    box.insertAdjacentHTML("afterend", `<span class="bigp" hidden><button class="btn bigbtn" data-act="big">Make this picture bigger</button></span>`);
+    const p = {kind: picKind(box), el, box, wrap: wrap || null, btn: box.nextElementSibling}; PICS.set(box, p);
+    if (p.kind === "fig" && !(el.complete && el.naturalWidth)) el.addEventListener("load", () => picFit(p), {once: true});
+    if (window.ResizeObserver) { picRO = picRO || new ResizeObserver(es => es.forEach(e => { const q = PICS.get(e.target); if (!q) return; const w = Math.round(e.contentRect.width); if (w !== q.w) { q.w = w; picFit(q); } })); picRO.observe(box); }
+  }
+  function bigScan(root) {
+    root = root && root.querySelectorAll ? root : document;
+    if (root.closest && root.closest(".zoom, .lab")) return;
+    root.querySelectorAll(".fig > img").forEach(img => picAdd(img.parentElement, img));
+    root.querySelectorAll("svg[viewBox]").forEach(sv => {
+      if (sv.closest("mjx-container, button, a, label, summary, .ic, .lab, .zoom, .hb, .logo, #bar, #side") || sv.parentElement.closest("svg")) return;
+      const vb = (sv.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number); if (!(vb[2] >= 120) || !sv.querySelector("text")) return;
+      const par = sv.parentElement;
+      if (par.matches(".svgbox")) picAdd(par, sv);
+      else if (par.matches("div") && par.children.length === 1 && (par.matches(".qfig") || /max-width/.test(par.getAttribute("style") || ""))) picAdd(par, sv, par);
+      else picAdd(sv, sv);
+    });
+    PICS.forEach(p => { if (root === document || root.contains(p.box)) picFit(p); });
+  }
+  function picRefit() { PICS.forEach(picFit); }
+  let BIG = null;
+  function bigOpen(btn) {
+    const box = btn.closest(".bigp").previousElementSibling, p = box && PICS.get(box); if (!p || !p.L) return;
+    let inner = "", live = null, k = 0;
+    if (p.kind === "fig") inner = `<div class="zscroll" tabindex="0" aria-label="The picture. Slide it or use the arrow keys."><img alt="${esc(p.el.alt || "Figure for this lesson")}" src="${esc(p.el.getAttribute("src"))}"></div>`;
+    else if (p.kind === "anim") {
+      const w = box.closest(".animwrap"), t = S.cache["data/" + S.topic + ".json"], a = w && t && t.anims ? t.anims[+w.dataset.ai] : null, sl = w && w.querySelector('[data-act="animscrub"]');
+      if (a) { inner = `<div class="animwrap" data-ai="${+w.dataset.ai}">${renderAnim(a)}</div>`; live = a; k = sl ? +sl.value : a.n - 1; }
+    }
+    if (!inner) { const c = p.el.cloneNode(true); c.removeAttribute("style"); inner = `<div class="zscroll" tabindex="0" aria-label="The picture. Slide it or use the arrow keys.">${c.outerHTML}</div>`; }
+    BIG = {btn, base: p.L, z: 1, max: 2.5};
+    bigClose(true);
+    $("#layer").insertAdjacentHTML("beforeend", `<div class="zoom" role="dialog" aria-modal="true" aria-label="Bigger picture">
+      <div class="zbar"><button class="btn" data-act="big-z" data-v="-1">Smaller</button><button class="btn" data-act="big-z" data-v="1">Bigger</button><button class="btn primary" data-act="big-close">Close</button></div>
+      <p class="zhint">Slide the picture with your finger to see all of it.</p>
+      <div class="zbody">${inner}</div></div>`);   // added on top: a sheet that is open under it stays open
+    const z = $("#layer .zoom");
+    if (live) { const w = z.querySelector(".animwrap"), sb = w.querySelector(".svgbox"); sb.tabIndex = 0; sb.setAttribute("aria-label", "The picture. Slide it or use the arrow keys.");
+      try { animFrame(w, live, k); typeset0(w).then(() => { if (w.isConnected) animFrame(w, live, +(w.querySelector('[data-act="animscrub"]') || {value: k}).value); }); } catch (e) {} }
+    bigSet(0); const c = z.querySelector('[data-act="big-close"]'); if (c) c.focus();
+    if (p.kind === "fig") { const sc = z.querySelector(".zscroll"); if (sc) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }   // a graph opens on its middle, where the axes are
+  }
+  function bigSet(d) {
+    const z = $("#layer .zoom"); if (!z || !BIG) return;
+    BIG.z = Math.max(1, Math.min(BIG.max, +(BIG.z * (d > 0 ? 1.25 : d < 0 ? 0.8 : 1)).toFixed(3)));
+    const w = Math.round(BIG.base * BIG.z); z.style.setProperty("--zw", w + "px"); z.dataset.w = String(w);
+    const b = z.querySelectorAll('[data-act="big-z"]'), act = document.activeElement;
+    b[0].disabled = BIG.z <= 1.001; b[1].disabled = BIG.z >= BIG.max - 0.001;
+    if (act && act.disabled) (b[0].disabled ? b[1] : b[0]).focus();   // a button that just turned off must not keep the keyboard
+  }
+  function bigClose(quiet) {
+    const z = $("#layer .zoom"); if (!z) return;
+    try { cancelAnimationFrame(animRAF); } catch (e) {}
+    z.remove(); const b = BIG && BIG.btn; BIG = null; if (!quiet && b && b.isConnected) b.focus({preventScroll: true});
+  }
+  document.addEventListener("keydown", e => {
+    const z = $("#layer .zoom"); if (!z) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); bigClose(); return; }
+    if (e.key === "Tab") {   // the keyboard stays inside the layer
+      const f = [...z.querySelectorAll("button:not([disabled]), input, [tabindex='0']")]; if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i < 0 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+    }
+  }, true);
+  const typeset0 = typeset;
+  typeset = function (el) { try { bigScan(el); } catch (e) {} return typeset0(el); };   // every time new content is put on the page
+  document.addEventListener("toggle", e => { try { if (e.target && e.target.open) PICS.forEach(p => { if (e.target.contains(p.box)) picFit(p); }); } catch (x) {} }, true);
+  window.addEventListener("resize", () => { try { PICS.forEach(picFit); } catch (e) {} });
+
   /* ------------------------------------------------------------------ after every page draw, and the new buttons */
   const render0 = render;
   render = function () {
+    try { bigClose(true); } catch (e) {}
     render0();
     try {
       if (S.view === "receipt") fillReceipt();
@@ -3619,6 +4220,9 @@ const TS = (() => {
       case "rc-check": checkReceipts(); break;
       case "rc-clear": { const ta = $("#rctext"), out = $("#rcout"); S.rcText = ""; if (ta) { ta.value = ""; ta.focus(); } if (out) out.innerHTML = ""; break; }
       case "hint": bump(bucketNow(), "h"); break;
+      case "big": bigOpen(el); break;
+      case "big-z": bigSet(+v); break;
+      case "big-close": bigClose(); break;
     }
   });
   document.addEventListener("click", e => {   // a video card: count it before it turns into the player
@@ -3630,9 +4234,9 @@ const TS = (() => {
     if (e.target.id === "rctext") S.rcText = e.target.value;
   });
 
-  const api = {step, flat, parts, enter, place, note, subline, page, allTop, cls, mount, goSec, hdr, logo, homeLinks, shareBox, viewReceipt, viewRcheck};
+  const api = {withLab, step, flat, parts, enter, place, note, subline, page, allTop, cls, mount, goSec, hdr, logo, homeLinks, shareBox, viewReceipt, viewRcheck};
   /* Local testing only, like ?selftest=1: the test rig (p1.js) opens the page with ?p1test=1 to reach the counters. */
-  try { if (new URLSearchParams(location.search).get("p1test")) api._t = {tally, receiptText, wrCode, canon, parseReceipts, bump, flush, VIS, storeOK: () => STORE_OK, idleFor: () => Date.now() - lastAct, sha256, utf8, blockPx}; } catch (e) {}
+  try { if (new URLSearchParams(location.search).get("p1test")) api._t = {tally, receiptText, wrCode, canon, parseReceipts, bump, flush, VIS, storeOK: () => STORE_OK, idleFor: () => Date.now() - lastAct, sha256, utf8, blockPx, pics: () => [...PICS.values()].map(p => ({kind: p.kind, L: p.L, w: Math.round(p.el.getBoundingClientRect().width), minf: p.minf || 0, btn: !p.btn.hidden}))}; } catch (e) {}
   return api;
 })();
 /* ===================================================================== boot */
